@@ -1,75 +1,36 @@
+# Arcadia Engine | Algorithms for an MMORPG Backend
 
-{Team Names / IDs}  
-1. Youssef Yasser Elsayed Hamed - 20230519  
-2. Hesham Mohammed Koutp - 20230458  
-3. SeifEldeen Hassan - 20230182  
-4. AbdelRahman Mohammed - 20230216  
-5. Jihad Shaban - 20220535
+A Cairo University CS321 team project exploring core algorithms behind game backend services. The repository implements data structures, optimization, graph navigation and scheduling as a C++ library with a student test runner.
 
+## What it implements
 
-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+- Player lookup through double hashing; ranked leaderboard via a skip list; auction records via a red-black tree.
+- Inventory: partition loot, 0/1 knapsack and string-decoding counts using dynamic programming.
+- World navigation: reachability, network-cost optimization and shortest-path aggregation.
+- Server task scheduling using a greedy cooldown strategy.
 
-ArcadiaEngine: MMORPG Backend System
+## Source layout
 
-Course: CS321 - Algorithms Analysis and Design
-University: Cairo University, Faculty of Computing and Artificial Intelligence
+- [`ArcadiaEngine.h`](ArcadiaEngine.h) — Public subsystem contracts.
+- [`ArcadiaEngine.cpp`](ArcadiaEngine.cpp) — Integrated implementation.
+- [`main_test_students.cpp`](main_test_students.cpp) — Tests for the four subsystems.
+- [`Inventory_System.cpp`](Inventory_System.cpp) — Standalone inventory exercises.
+- [`navigator.cpp`](navigator.cpp) — Graph algorithm examples.
+- [`Red-Black-Tree.cpp`](Red-Black-Tree.cpp) — Standalone red-black tree implementation.
 
-Project Overview:
+## Getting started
 
-Your team has been hired by Arcadia Games to develop the backend engine for their new Massively Multiplayer Online Role-Playing Game (MMORPG). The game requires a highly efficient and scalable system to handle critical game components such as player data management, inventory systems, world navigation, and server scheduling.
+Compile the integrated library and student test runner:
 
-To meet these needs, you will develop the ArcadiaEngine library, consisting of four core subsystems. Each subsystem is designed to solve different algorithmic challenges, utilizing various data structures and algorithms. The subsystems are:
+```bash
+g++ -std=c++17 ArcadiaEngine.cpp main_test_students.cpp -o arcadia_tests
+./arcadia_tests
+```
 
-Subsystems:
+Keep standalone exercise files out of this build.
 
-The Registry
+## Scope and limitations
 
-Goal: Efficiently manage player data and leaderboards.
+An algorithmic library, not a shipped multiplayer game or network server. Test results depend on the implementation and supplied fixtures; no production scalability or latency measurements are claimed.
 
-Technologies: Hashing, Skip Lists, Red-Black Trees.
-
-Tasks:
-
-Player Lookup (Hashing): Implement a PlayerTable using custom hash functions and handle collisions using double hashing.
-
-Live Leaderboard (Skip List): Implement a Leaderboard using a skip list to allow efficient ranking and retrieval of top players.
-
-Auction House (Red-Black Tree): Implement an AuctionTree using a Red-Black Tree to store items for sale, ordered by price.
-
-The Inventory System
-
-Goal: Manage loot distribution and storage.
-
-Technologies: Dynamic Programming.
-
-Tasks:
-
-Loot Splitting (Partition Problem): Solve the problem of dividing loot (coins) as evenly as possible between two parties.
-
-Inventory Packer (Knapsack Problem): Implement the 0/1 Knapsack problem to maximize the value a player can carry, given weight constraints.
-
-Chat Autocorrect (String DP): Implement a string dynamic programming solution to fix a buggy chat system, where certain characters are replaced with alternatives.
-
-The Navigator
-
-Goal: Manage travel routes and safe paths.
-
-Technologies: Graph Algorithms.
-
-Tasks:
-
-Safe Passage (Path Existence): Determine if a valid path exists between two cities in the game world using graph traversal techniques (like BFS or DFS).
-
-The Bribe (Min Cost Path/MST variant): Solve the Minimum Spanning Tree (MST) problem with a twist—finding the minimum cost to connect cities while considering different currencies.
-
-Teleporter Network (All-Pairs Shortest Path): Calculate the sum of shortest path distances between all pairs of cities using graph algorithms.
-
-The Kernel
-
-Goal: Manage server task scheduling.
-
-Technologies: Greedy Algorithms.
-
-Tasks:
-
-Server Job Scheduler: Implement a greedy algorithm to schedule CPU tasks while respecting cooling intervals for tasks of the same type.
+**Team:** Youssef Yasser Elsayed Hamed, Hesham Mohammed Koutp, SeifEldeen Hassan, AbdelRahman Mohammed and Jihad Shaban.
